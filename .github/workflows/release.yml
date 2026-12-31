@@ -4,6 +4,11 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version, like v2.0.0 (leave empty to only build)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -23,8 +28,9 @@ jobs:
           name: VirtuaStrings-windows
           path: dist/VirtuaStrings-windows.zip*
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || inputs.version != ''
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/VirtuaStrings-windows.zip dist/VirtuaStrings-windows.zip.sha256 --title "Virtua Strings $GITHUB_REF_NAME" --generate-notes
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: gh release create "$VERSION" dist/VirtuaStrings-windows.zip dist/VirtuaStrings-windows.zip.sha256 --title "Virtua Strings $VERSION" --target "$GITHUB_SHA" --generate-notes
