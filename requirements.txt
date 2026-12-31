@@ -1,0 +1,5 @@
+# AETHER runtime dependencies (mediapipe pulls in opencv-contrib-python, which provides cv2)
+mediapipe>=0.10.21,<0.11
+PySide6>=6.6
+numpy>=1.26
+sounddevice>=0.4

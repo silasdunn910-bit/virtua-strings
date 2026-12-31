@@ -1,0 +1,22 @@
+Virtua Strings
+Copyright (c) 2026 Silas
+
+This project uses or builds on the following third-party work:
+
+- MediaPipe and the MediaPipe Hand Landmarker model, by Google
+- PySide6 / Qt for Python and Qt, by The Qt Company and contributors
+- OpenCV and opencv-python, by the OpenCV team and contributors
+- NumPy, by the NumPy Developers
+- python-sounddevice, by Matthias Geier and contributors
+- PortAudio, by Ross Bencina, Phil Burk and contributors
+- Lucide and Feather icons (some interface icons), by the Lucide contributors
+  and Cole Bemis
+
+Apart from the icon paths in aether/ui/icons.py, these components are not
+included in the source repository. Install.bat downloads them. The packaged
+Windows build includes them, except for the hand model, which is downloaded on
+first launch.
+
+License details are in THIRD_PARTY_LICENSES.md. All product names and
+trademarks belong to their owners. This project is not affiliated with or
+endorsed by any of them.
